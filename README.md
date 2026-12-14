@@ -1,6 +1,8 @@
 # piekstra.github.io
 
-Serves `https://piekstra.github.io/mychart-cli/` and `https://piekstra.github.io/modmed-cli/`.
+Serves `https://piekstra.github.io/mychart-cli/` and `https://piekstra.github.io/modmed-cli/` (below), `/pixoo/` (a short address for the Pixoo Design Library), and redirects for sites that moved to the creator-desk organization.
+
+## mychart-cli and modmed-cli
 
 Those two projects moved to the [own-your-health](https://github.com/own-your-health) organization, which moved their own GitHub Pages sites to `own-your-health.github.io`. Their sign-in callback pages are registered at Epic and ModMed under the `piekstra.github.io` addresses, so this site keeps a copy at the old paths:
 
@@ -9,6 +11,12 @@ Those two projects moved to the [own-your-health](https://github.com/own-your-he
 - `mychart-cli/terms` and `mychart-cli/privacy` are the terms and privacy pages the Epic registration links to.
 
 When a project changes its callback page, copy the change here too. `make check` (run by CI) fails if a callback page stops forwarding to its port.
+
+## Sites that moved to creator-desk
+
+On 2026-12-14 creator-portal, meta-cli, youtube-cli, tiktok-cli and divoom-64-cli moved to the [creator-desk](https://github.com/creator-desk) organization, and their GitHub Pages sites to `creator-desk.github.io`. Their old addresses are in posts, bios and registrations (meta's OAuth callback at Meta, the privacy and terms pages at Meta and TikTok), so this site keeps a page at each old path that sends the visitor to the same path on `creator-desk.github.io`, query and fragment kept. `404.html` does the same for any deeper path under those five. Without JavaScript each page says where to go.
+
+`make check` fails if one of those pages stops forwarding the path, query and fragment, or loses its note for browsers without JavaScript.
 
 ## License
 
