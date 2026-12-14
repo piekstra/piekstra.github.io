@@ -1,17 +1,137 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="referrer" content="no-referrer">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9wuJ2sjT6pbuSrXX81klAGNdamaEyPArZB6ZLkWJRgA='; base-uri 'none'; form-action 'none'">
-    <meta name="robots" content="noindex">
-    <title>youtube-cli has moved</title>
-  </head>
-  <body>
-    <main><p>This page has moved to <a href="https://creator-desk.github.io/youtube-cli/privacy.html">https://creator-desk.github.io/youtube-cli/privacy.html</a>.</p>
-      <noscript><p>Forwarding needs JavaScript. Turn it on for this page, or open the same address on creator-desk.github.io in place of piekstra.github.io, keeping everything after the address.</p></noscript>
-    </main>
-    <script>(function(){var m=location.pathname.match(/^\/(creator-portal|meta-cli|youtube-cli|tiktok-cli|divoom-64-cli)(\/.*)?$/);if(!m)return;location.replace("https://creator-desk.github.io"+location.pathname+location.search+location.hash);})();</script>
-  </body>
+<head>
+    <base href="https://creator-desk.github.io/youtube-cli/">
+    <link rel="canonical" href="https://creator-desk.github.io/youtube-cli/privacy.html">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy · youtube-cli</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>Privacy policy</h1>
+<p class="note">youtube-cli · effective 2026-12-10</p>
+<nav>
+  <a href="index.html">Home</a>
+  <a href="terms.html">Terms of use</a>
+  <a href="https://github.com/creator-desk/youtube-cli">Source code</a>
+</nav>
+
+<p>youtube-cli is an open-source command-line program that runs only on
+your own computer. It has no server, and its developer receives none of
+your data.</p>
+
+<h2>YouTube API Services</h2>
+<p>youtube-cli uses YouTube API Services to act on your channel. Google's
+handling of the data it receives is covered by the
+<a href="https://www.google.com/policies/privacy">Google Privacy Policy</a>,
+and your use of YouTube by the
+<a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>.</p>
+
+<h2>What it accesses</h2>
+<p>When you sign in, Google asks you to allow two permissions:</p>
+<ul>
+  <li><strong>Manage your YouTube videos</strong>
+    (<code>youtube.upload</code>): to upload the video files you name, with
+    the title, description and settings you give, now or scheduled.</li>
+  <li><strong>See, edit, and permanently delete your YouTube videos,
+    ratings, comments and captions</strong> (<code>youtube.force-ssl</code>):
+    to read your channel, its videos with their counts, and the comments on
+    them; to post the replies you write to comments on your own videos; and
+    to set your channel's description and keywords. youtube-cli does not
+    delete videos, rate videos, or edit captions.</li>
+</ul>
+<p>youtube-cli reads and writes only the signed-in channel's YouTube data,
+and only when you run a command. It does not like, follow, subscribe or
+comment on anyone else's content.</p>
+
+<h2>What it keeps on your computer</h2>
+<ul>
+  <li><strong>The sign-in</strong> (Google's access and refresh tokens) and
+    <strong>the OAuth client's secret</strong>: encrypted, in a store whose
+    key is held by your operating system's keychain (the macOS Keychain on a
+    Mac).</li>
+  <li><strong>A settings file</strong>: the OAuth client's id, the channel's
+    id, title, uploads playlist and granted permissions for each profile,
+    and your defaults for new posts.</li>
+  <li><strong>A copy of the settings file</strong>,
+    <code>config.json.pre-profiles</code>, only if you used a version
+    older than 0.2.0: the settings as that version last wrote them (the
+    OAuth client's id, the channel's id, title, uploads playlist and granted
+    permissions, and your defaults), kept so that you can go back to that
+    version. It holds no token and no secret.</li>
+  <li><strong>An upload record</strong>, in the same encrypted store: for
+    each file you upload, its SHA-256 fingerprint, size and title, the
+    channel's id, the
+    upload's address while it is in progress, the video's id, and when it
+    started and finished. It lets an interrupted upload resume and stops the
+    same file being posted twice.</li>
+</ul>
+<p>Videos, comments, counts and the other data youtube-cli reads from
+YouTube are shown to you and not stored.</p>
+
+<h2>Where data goes</h2>
+<p>youtube-cli sends data only to Google: its sign-in page and token
+service, and the YouTube Data API. It does not sell, share or transfer your
+data to anyone else. It has no analytics, telemetry, advertising or
+cookies. The one other address it contacts is GitHub, and only when you run
+<code>youtube self-update</code>, to download a newer release; no YouTube
+data is sent there.</p>
+
+<h2>Limited Use</h2>
+<p>youtube-cli's use and transfer to any other app of information received
+from Google APIs will adhere to
+<a href="https://developers.google.com/terms/api-services-user-data-policy">Google
+API Services User Data Policy</a>, including the Limited Use
+requirements.</p>
+
+<h2>Revoking access and deleting data</h2>
+<ul>
+  <li><code>youtube --profile &lt;NAME&gt; auth logout</code> revokes the sign-in at Google and
+    deletes it from your computer. <code>youtube --profile &lt;NAME&gt; auth logout --forget</code>
+    also deletes the OAuth client when no other sign-in is stored, and the
+    store's key when the store is then empty. It deletes the copy of the
+    earlier settings when it deletes the client, or when the profile is the one
+    that adopted the sign-in of an older version.
+    It keeps the upload record.</li>
+  <li><code>youtube profiles remove &lt;NAME&gt;</code> deletes a profile with
+    its sign-in, its upload record and its channel from your computer, without
+    revoking the sign-in at Google. If the store's key has been lost, the
+    upload record is left in the store, and the command says so. For the profile that adopted the sign-in
+    of an older version it also deletes the copy of the earlier settings.
+    A plain <code>auth logout</code> leaves that copy.</li>
+  <li><code>youtube profiles leftovers</code> lists what is still stored for
+    no current profile, and
+    <code>youtube profiles leftovers --remove &lt;STORAGE_NAME&gt;</code>
+    deletes it from your computer, without revoking any sign-in at Google. It
+    asks first unless you give <code>--force</code>, and it cannot be undone.
+    A profile in another settings file (<code>--config</code>) may be using
+    it.</li>
+  <li>You can also revoke youtube-cli's access at any time in your Google
+    Account's security settings:
+    <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.
+    Then run <code>youtube --profile &lt;NAME&gt; auth logout</code> to delete the stored
+    sign-in.</li>
+  <li><code>youtube --profile &lt;NAME&gt; posts forget &lt;sha256&gt;</code> deletes one entry of
+    the upload record.</li>
+  <li>Everything youtube-cli keeps is in the folder
+    <code>~/.config/youtube</code> (the settings file, its copy, empty
+    lock files and the encrypted store) and in one keychain item, <code>piekstra.youtube</code>, holding
+    the store's key. Deleting both removes all of it.</li>
+</ul>
+
+<h2>Changes and contact</h2>
+<p>Changes to this policy are published on this page, with their history
+in the <a href="https://github.com/creator-desk/youtube-cli">repository</a>.
+Questions or complaints:
+<a href="https://github.com/creator-desk/youtube-cli/issues">open an issue</a>.
+Report a security problem privately through the repository's
+<a href="https://github.com/creator-desk/youtube-cli/security/advisories/new">security
+advisories</a>.</p>
+
+<footer>
+  Unofficial; not affiliated with or endorsed by Google or YouTube.
+  <a href="index.html">youtube-cli</a> · <a href="terms.html">Terms of use</a>
+</footer>
+</body>
 </html>
