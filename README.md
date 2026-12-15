@@ -1,6 +1,6 @@
 # piekstra.github.io
 
-Serves `https://piekstra.github.io/mychart-cli/` and `https://piekstra.github.io/modmed-cli/` (below), `/pixoo/` (a short address for the Pixoo Design Library), and redirects for sites that moved to the creator-desk organization.
+Serves `https://piekstra.github.io/mychart-cli/` and `https://piekstra.github.io/modmed-cli/` (below), `/pixoo/` (a short address for https://briochepixels.com), and redirects for sites that moved to the creator-desk organization.
 
 ## mychart-cli and modmed-cli
 
@@ -14,7 +14,7 @@ When a project changes its callback page, copy the change here too. `make check`
 
 ## Sites that moved to creator-desk
 
-On 2026-12-14 creator-portal, meta-cli, youtube-cli, tiktok-cli and divoom-64-cli moved to the [creator-desk](https://github.com/creator-desk) organization, and their GitHub Pages sites to `creator-desk.github.io`. Their old addresses are in posts, bios and registrations (meta's OAuth callback at Meta, the privacy and terms pages at Meta and TikTok), so this site keeps a page at each old path that sends the visitor to the same path on `creator-desk.github.io`, query and fragment kept. The registered privacy and terms pages (`creator-portal/privacy`, `youtube-cli/privacy` and `terms`, `tiktok-cli/privacy` and `terms`) are full copies of the real pages with a canonical link instead, because policy checkers at Meta, Google and TikTok read the page without running scripts. Copy them again when the real page changes. `404.html` does the same for any deeper path under those five. Without JavaScript each page says where to go.
+On 2026-12-14 creator-portal, meta-cli, youtube-cli, tiktok-cli and divoom-64-cli moved to the [creator-desk](https://github.com/creator-desk) organization, and their GitHub Pages sites to `creator-desk.github.io`. Their old addresses are in posts, bios and registrations (meta's OAuth callback at Meta, the privacy and terms pages at Meta and TikTok), so this site keeps a page at each old path that sends the visitor to the same path on `creator-desk.github.io`, query and fragment kept. The registered privacy and terms pages (`creator-portal/privacy`, `youtube-cli/privacy` and `terms`, `tiktok-cli/privacy` and `terms`) are full copies of the real pages with a canonical link instead, because policy checkers at Meta, Google and TikTok read the page without running scripts. Copy them again when the real page changes. `404.html` does the same for any deeper path under those sites. `divoom-64-cli` is the exception: its design library is now https://briochepixels.com, so its old address goes straight there, query and fragment kept. Without JavaScript each page says where to go.
 
 `make check` fails if one of the redirect pages stops forwarding the path, query and fragment, or loses its note for browsers without JavaScript. For the five policy copies it checks the opposite: each must have a `Privacy policy` or `Terms of use` heading, at least 150 words of text, a canonical link and a `<base href>` to creator-desk.github.io, and no redirect script.
 

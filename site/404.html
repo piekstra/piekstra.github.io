@@ -4,14 +4,14 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="referrer" content="no-referrer">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9wuJ2sjT6pbuSrXX81klAGNdamaEyPArZB6ZLkWJRgA='; base-uri 'none'; form-action 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Jqc2XGK6rupxw91wi8qWGsk6XXlq/xDyQuBoAN1N1Tk='; base-uri 'none'; form-action 'none'">
     <meta name="robots" content="noindex">
     <title>Page not found</title>
   </head>
   <body>
-    <main><p>Page not found. The creator-portal, meta-cli, youtube-cli, tiktok-cli and divoom-64-cli sites have moved to <a href="https://creator-desk.github.io/">creator-desk.github.io</a>.</p>
-      <noscript><p>Forwarding needs JavaScript. Turn it on for this page, or open the same address on creator-desk.github.io in place of piekstra.github.io, keeping everything after the address.</p></noscript>
+    <main><p>Page not found. The creator-portal, meta-cli, youtube-cli and tiktok-cli sites have moved to <a href="https://creator-desk.github.io/">creator-desk.github.io</a>. The design library, once at /divoom-64-cli/, is at <a href="https://briochepixels.com/">briochepixels.com</a>.</p>
+      <noscript><p>Forwarding needs JavaScript. Turn it on for this page, or, for those four sites, open the same address on creator-desk.github.io in place of piekstra.github.io, keeping everything after the address.</p></noscript>
     </main>
-    <script>(function(){var m=location.pathname.match(/^\/(creator-portal|meta-cli|youtube-cli|tiktok-cli|divoom-64-cli)(\/.*)?$/);if(!m)return;location.replace("https://creator-desk.github.io"+location.pathname+location.search+location.hash);})();</script>
+    <script>(function(){if(/^\/divoom-64-cli(\/|$)/.test(location.pathname)){location.replace("https://briochepixels.com/"+location.search+location.hash);return;}var m=location.pathname.match(/^\/(creator-portal|meta-cli|youtube-cli|tiktok-cli)(\/.*)?$/);if(!m)return;location.replace("https://creator-desk.github.io"+location.pathname+location.search+location.hash);})();</script>
   </body>
 </html>
