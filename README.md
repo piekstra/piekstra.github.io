@@ -1,6 +1,6 @@
 # piekstra.github.io
 
-Serves `https://piekstra.github.io/mychart-cli/` and `https://piekstra.github.io/modmed-cli/` (below), `/pixoo/` (a short address for https://briochepixels.com), and redirects for sites that moved to the creator-desk organization.
+Serves `https://piekstra.github.io/mychart-cli/` and `https://piekstra.github.io/modmed-cli/` (below) and redirects for sites that moved to the creator-desk organization.
 
 ## mychart-cli and modmed-cli
 
